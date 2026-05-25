@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário - Análise de Relatório de Execução do Objeto - PROFICE 2019</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+            text-align: justify;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            font-size: 20px;
+            color: #2c3e50;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 10px;
+        }
+        h2 {
+            font-size: 18px;
+            background-color: #eef5f9;
+            padding: 10px;
+            border-left: 4px solid #3498db;
+            margin-top: 30px;
+        }
+        h3 {
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        /* Estilos do Novo Cabeçalho */
+        .header-container {
+            text-align: center;
+            background-color: #fcfcfc;
+            padding: 25px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-top: 6px solid #3498db; /* Borda azul no topo */
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-left: 1px solid #eaeaea;
+            border-right: 1px solid #eaeaea;
+            border-bottom: 1px solid #eaeaea;
+        }
+        .gov-title {
+            font-size: 14px;
+            color: #7f8c8d;
+            font-weight: bold;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        .dep-title {
+            font-size: 12px;
+            color: #95a5a6;
+            margin-bottom: 15px;
+        }
+        .header-divider {
+            border: 0;
+            height: 1px;
+            background-image: linear-gradient(to right, transparent, #ccc, transparent);
+            margin: 15px auto;
+            width: 70%;
+        }
+        .main-title {
+            font-size: 22px;
+            color: #2c3e50;
+            margin: 0;
+            border: none;
+            padding: 0;
+        }
+
+        .instruction {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        /* Nova estilização organizada para a Tabela de Navegação por Aba */
+        .nav-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            font-size: 14px;
+            border: 2px solid #3498db; /* Borda externa em destaque */
+        }
+        .nav-table th, .nav-table td {
+            border: 1px solid #7f8c8d; /* Bordas internas claras delimitando as células */
+            padding: 12px;
+            text-align: justify;
+            vertical-align: top;
+        }
+        .nav-table th {
+            background-color: #eef5f9;
+            width: 25%;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        /* Estilização da Tabela de Informações do Avaliador */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .info-table th, .info-table td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+            font-size: 14px;
+        }
+        .info-table th {
+            background-color: #f9f9f9;
+            width: 30%;
+        }
+        .info-table input[type="text"] {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            background: transparent;
+        }
+        
+        .question {
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+        .question p {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: normal;
+        }
+        .box-title {
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 10px;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 10px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            text-align: justify;
+            resize: none;
+            overflow-y: hidden; /* Evita barras de rolagem enquanto expande */
+            min-height: 60px;
+            background-color: #fafafa;
+            margin-bottom: 10px;
+            display: block;
+        }
+        textarea:focus {
+            border-color: #3498db;
+            outline: none;
+            background-color: #fff;
+        }
+        
+        /* Estilo dos botões de ação */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px auto 10px auto;
+        }
+        .btn {
+            padding: 12px 20px;
+            font-size: 15px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background-color 0.3s;
+        }
+        .btn-save { background-color: #27ae60; }
+        .btn-save:hover { background-color: #2ecc71; }
+        
+        .btn-clear { background-color: #c0392b; }
+        .btn-clear:hover { background-color: #e74c3c; }
+        
+        .btn-print { background-color: #2c3e50; }
+        .btn-print:hover { background-color: #3498db; }
+
+        /* Ajustes para impressão em PDF */
+        @media print {
+            .header-container {
+                box-shadow: none;
+                border: 1px solid #000;
+                background-color: transparent;
+                padding: 15px;
+            }
+            .header-divider {
+                background-image: none;
+                background-color: #000;
+            }
+            body {
+                background-color: #fff;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+                width: 100%;
+                max-width: 100%;
+            }
+            textarea {
+                height: auto !important;
+                overflow: visible !important;
+                background-color: transparent;
+                border: 1px solid #000;
+            }
+            .nav-table, .nav-table th, .nav-table td, 
+            .info-table th, .info-table td {
+                border: 1px solid #000; /* Bordas pretas sólidas na impressão */
+            }
+            .question {
+                page-break-inside: avoid;
+            }
+            .instruction {
+                border: 1px solid #000;
+                background-color: transparent;
+            }
+            a {
+                text-decoration: none;
+                color: #000;
+            }
+            /* Oculta o botão na hora de imprimir/salvar PDF */
+            .action-buttons {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-container">
+        <div class="gov-title">SECRETARIA DE ESTADO DA CULTURA DO PARANÁ - SEEC</div>
+        <div class="dep-title">UNIDADE TÉCNICA DE MONITORAMENTO, CONTROLE E GESTÃO DE INDICADORES E PROJETOS CULTURAIS - UIMP</div>
+        <hr class="header-divider">
+        <h1 class="main-title">ANÁLISE DE RELATÓRIO DE EXECUÇÃO DO OBJETO - PROFICE 2019</h1>
+    </div>
+
+    <h2>INSTRUÇÕES DE NAVEGAÇÃO E VERIFICAÇÃO POR ABA</h2>
+    <div class="instruction">
+        <strong>Instrução ao avaliador:</strong> para responder a este formulário, você deve confrontar as informações das abas do Sistema SIC.Cultura com as evidências documentais anexadas na aba "Acompanhamento do projeto/Relatório Final/Relatório Parcial".
+    </div>
+    <div class="instruction">
+        <strong>⚠️ Aviso Importante sobre o uso:</strong> Como esse sistema de preenchimento do formulário usa a memória do próprio navegador de internet (Google Chrome, Edge, etc.), o salvamento só funciona se você <strong>retomar o preenchimento usando o mesmo computador e o mesmo navegador</strong>. Se você salvar no Chrome e amanhã abrir o arquivo clicando nele para abrir no Edge (ou enviar o arquivo HTML vazio para outra pessoa), o rascunho não aparecerá.
+    </div>
+    
+    <table class="nav-table">
+        <tr>
+            <th>IDENTIFICAÇÃO</th>
+            <td>Verifique os dados básicos do projeto e do proponente para garantir que a execução foi realizada pelo titular aprovado ou por substituto legalmente constituído. Lembre-se que a totalidade do projeto inclui o produto principal (por exemplo: espetáculo de dança) e os produtos secundários (por exemplo: contrapartida social de apresentações em escolas periféricas).</td>
+        </tr>
+        <tr>
+            <th>CATEGORIAS</th>
+            <td>
+                <em>Obs: para confirmar a conformidade, observe a natureza central da ação executada:</em><br><br>
+                • <strong>Produção / Criação:</strong> Ação focada na concepção, montagem e finalização de uma obra ou produto cultural inédito (ex: ensaios e estreia de uma peça, gravação de um CD, diagramação e impressão de um livro).<br>
+                • <strong>Circulação:</strong> Ação focada na itinerância de uma obra artística já existente/pronta, com o objetivo central de levá-la a diferentes espaços, municípios ou regiões (ex: turnê estadual de um espetáculo, exposição itinerante).<br>
+                • <strong>Difusão / Eventos:</strong> Ação focada em promover o encontro de diversas obras com o público (ex: realização de festivais de dança, mostras de cinema, feiras literárias).<br>
+                • <strong>Formação:</strong> Ação com finalidade eminentemente pedagógica e educativa (ex: oficinas, cursos, residências artísticas, palestras).<br>
+                • <strong>Preservação / Patrimônio:</strong> Ação voltada ao restauro, pesquisa, catalogação ou salvaguarda de bens materiais ou imateriais.<br><br>
+                Consulte a área (ex: Música, Teatro, Literatura) e a categoria (ex: Publicação) para conferir se a natureza do objeto entregue respeita a categoria aprovada e pontuada.
+            </td>
+        </tr>
+        <tr>
+            <th>APRESENTAÇÃO E JUSTIFICATIVA</th>
+            <td>Leia a concepção artística e a relevância social propostas para validar, por meio das evidências, se o mérito e a essência do projeto foram preservados na execução.</td>
+        </tr>
+        <tr>
+            <th>OBJETIVOS</th>
+            <td>Identifique as metas quantitativas (números) e qualitativas (impacto) elencados para verificar as evidências de materialidade correspondentes nos anexos (fotos, vídeos, produtos).</td>
+        </tr>
+        <tr>
+            <th>DEMOCRATIZAÇÃO DE ACESSO/CONTRAPARTIDA SOCIAL</th>
+            <td>Verifique as ações de retorno social e alinhamento aos ODS indicados para confrontar com as declarações formais, listas de presença e relatórios específicos anexados.</td>
+        </tr>
+        <tr>
+            <th>ETAPAS DE TRABALHO / PLANO DE REALIZAÇÃO</th>
+            <td>Consulte o cronograma e os locais de execução previstos para verificar se as atividades ocorreram dentro do prazo de vigência e nos municípios de abrangência aprovados.</td>
+        </tr>
+        <tr>
+            <th>FICHA TÉCNICA/CURRÍCULO</th>
+            <td>Identifique a equipe principal aprovada para verificar, nos créditos e contratos, se houve substituições irregulares sem anuência prévia ou acúmulo indevido de funções.</td>
+        </tr>
+        <tr>
+            <th>PLANO BÁSICO DE DIVULGAÇÃO</th>
+            <td>Analise as estratégias de mídia e peças previstas para conferir, na clipagem, se a divulgação ocorreu e se as marcas obrigatórias (Governo/PROFICE) foram aplicadas corretamente.</td>
+        </tr>
+        <tr>
+            <th>PLANO BÁSICO DE DISTRIBUIÇÃO / PÚBLICO ALVO</th>
+            <td>Verifique a previsão de preços, distribuição gratuita de produtos e perfil de público para confrontar com os recibos de entrega, regra dos 10% e borderôs apresentados.</td>
+        </tr>
+        <tr>
+            <th>DILIGÊNCIAS</th>
+            <td>Consulte obrigatoriamente esta aba para saber se houve redimensionamentos, alterações de meta ou trocas de equipe autorizadas pela Comissão durante o percurso, que modificam a obrigação original.</td>
+        </tr>
+    </table>
+    
+    <div class="instruction">
+        <strong>Encontrei irregularidades ou pendências. E agora?</strong><br>
+        Visando o saneamento do processo, sempre que for constatada a insuficiência de informações, a ausência de comprovantes obrigatórios ou a necessidade de retificações, o avaliador deve solicitar ao proponente formalmente (via diligência e e-mail) o envio de documentos complementares ou justificativas para a devida regularização, conforme asseguram o item 10.13 do Edital e o item XIII.b do Manual de Prestação de Contas.
+    </div>
+
+    <div class="instruction">
+        <strong>Editais e Manuais de Referência:</strong><br><br>
+        
+        <strong>Profice 2019:</strong><br>
+        <a href="https://www.cultura.pr.gov.br/sites/default/arquivos_restritos/files/documento/2019-12/PROFICE_EDITAL_2019_.pdf" target="_blank" rel="noopener noreferrer">https://www.cultura.pr.gov.br/sites/default/arquivos_restritos/files/documento/2019-12/PROFICE_EDITAL_2019_.pdf</a><br><br>
+        
+        <strong>Profice 2022:</strong><br>
+        <a href="https://www.cultura.pr.gov.br/PROFICE/Pagina/Profice-4a-Edicao" target="_blank" rel="noopener noreferrer">https://www.cultura.pr.gov.br/PROFICE/Pagina/Profice-4a-Edicao</a><br><br>
+
+        <strong>Manual de prestação de contas:</strong><br>
+        <a href="https://www.cultura.pr.gov.br/sites/default/arquivos_restritos/files/documento/2019-10/anexo_x.pdf" target="_blank" rel="noopener noreferrer">https://www.cultura.pr.gov.br/sites/default/arquivos_restritos/files/documento/2019-10/anexo_x.pdf</a>
+    </div>
+
+    <h2>INFORMAÇÕES DO PROJETO E DADOS DO AVALIADOR</h2>
+    <table class="info-table">
+        <tr><th>Avaliador</th><td><input type="text" placeholder="Nome do Avaliador"></td></tr>
+        <tr><th>Órgão/Unidade</th><td><input type="text" placeholder="Órgão/Unidade"></td></tr>
+        <tr><th>Código Edital</th><td><input type="text" placeholder="Código"></td></tr>
+        <tr><th>Nome Edital</th><td><input type="text" placeholder="Nome do Edital"></td></tr>
+        <tr><th>Código do Projeto</th><td><input type="text" placeholder="Código"></td></tr>
+        <tr><th>Título do Projeto</th><td><input type="text" placeholder="Título"></td></tr>
+        <tr><th>Proponente</th><td><input type="text" placeholder="Nome do Proponente"></td></tr>
+        <tr><th>Resultado da Análise</th><td><input type="text" placeholder="Resultado preliminar"></td></tr>
+        <tr><th>Data</th><td><input type="text" placeholder="DD/MM/AAAA"></td></tr>
+    </table>
+
+    <h2>SEÇÃO 1 - EDITAL E DOCUMENTOS AUXILIARES</h2>
+    <div class="instruction">LEITURA DOS EDITAIS, DOS DOCUMENTOS AUXILIARES E DAS ABAS DO SISTEMA SIC.CULTURA</div>
+    
+    <div class="question">
+        <div class="options">
+            <label><input type="checkbox"> <b>Leitura das Normas:</b> declaro que realizei a leitura do Edital PROFICE nº 002/2019 e dos seus Anexos e estou ciente de que minha análise deve verificar a execução do objeto e o cumprimento de formalidades exigidas neste aspect.</label>
+            <label><input type="checkbox"> <b>Acesso aos Dados:</b> declaro que acessei as abas do projeto para compreender as obrigações assumidas pelo proponente: Identificação, Categorias, Apresentação, Objetivos, Justificativa, Democratização de acesso/Contrapartida social, Etapas de trabalho, Plano de realização do projeto, Ficha técnica/Currículo, Plano básico de divulgação, Plano básico de distribuição, Público Alvo do Projeto/Faixa etária, Acompanhamento do projeto, Diligências.</label>
+        </div>
+    </div>
+
+    <h3>HISTÓRICO DE ALTERAÇÕES E DILIGÊNCIAS</h3>
+    <div class="instruction">Instrução Importante: antes de avaliar a execução, verifique na aba "Diligências" e no histórico do projeto se houve alterações autorizadas. O que foi executado pode ser diferente do projeto original devido a redimensionamentos ou pedidos de alteração aprovados pela CPROFICE.</div>
+
+    <div class="question">
+        <p>🚩1. Houve solicitação de Redimensionamento (adequação do projeto por captação parcial) ou pedido de alteração de objeto/equipe?</p>
+        <div class="options">
+            <label><input type="radio" name="q1"> a) Não. [O projeto deve ser analisado exatamente como foi aprovado originalmente. O projeto não sofreu alterações]</label>
+            <label><input type="radio" name="q1"> b) Sim. O projeto sofreu alterações autorizadas. [O projeto deve ser analisado considerando as novas metas e orçamentos repactuados na diligência/redimensionamento]</label>
+            <label><input type="radio" name="q1"> c) Sim. O projeto solicitou alterações mas foram indeferidas. [O projeto deve ser analisado exatamente como foi aprovado originalmente. O projeto não sofreu alterações]</label>
+        </div>
+        <div class="box-title">[“b” ou “c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <div class="instruction">VERIFICAÇÃO DO TIPO DE RELATÓRIO APRESENTADO<br>[Referência: Edital Item 4.12 e Manual Item V]<br>Acesse a aba "Acompanhamento do Projeto".</div>
+    
+    <div class="question">
+        <p>🚩2. O proponente apresentou o Relatório Final ou apenas Relatórios Parciais?</p>
+        <div class="options">
+            <label><input type="radio" name="q2"> a) Relatório Final Apresentado: o documento abrange todo o período de execução e declara o encerramento das atividades. (Prossiga para a análise completa).</label>
+            <label><input type="radio" name="q2"> b) Apenas Relatório Parcial (DILIGÊNCIA OBRIGATÓRIA): o projeto apresenta apenas relatórios de etapas ou de andamento, sem o consolidado final.</label>
+        </div>
+    </div>
+
+    <h2>SEÇÃO 2 - IDENTIFICAÇÃO, NATUREZA E OBJETIVOS</h2>
+    <div class="instruction">Nesta seção, você deve confrontar as informações das abas "Identificação", "Categorias", "Apresentação", "Objetivos" com a materialidade da execução (fotos, vídeos, clippings e informações dos relatórios disponibilizados na aba "Acompanhamento do Projeto").</div>
+
+    <h3>VALIDAÇÃO DA CATEGORIA E ÁREA CULTURAL</h3>
+    <div class="question">
+        <p>🚩 3. Ao analisar as evidências da execução:</p>
+        <div class="options">
+            <label><input type="radio" name="q3"> a) Em conformidade: o projeto executado corresponde à área e categoria aprovadas (ex: era um projeto de Circulação e houve de fato a turnê comprovada).</label>
+            <label><input type="radio" name="q3"> b) Desvio de Finalidade: o projeto executado está divergente da categoria aprovada (ex: o projeto era de Circulação, mas o proponente realizou apenas a Produção da obra sem circular, ou vice-versa).</label>
+            <label><input type="radio" name="q3"> c) Não Comprovado: não há elementos suficientes para definir a natureza do que foi feito.</label>
+        </div>
+        <div class="box-title">[“b” ou “c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>FIDELIDADE À APRESENTAÇÃO E JUSTIFICATIVA</h3>
+    <div class="question">
+        <p>🚩 4. As atividades relatadas e comprovadas nos relatórios mantiveram a essência do que foi indicado na aprovação?</p>
+        <div class="options">
+            <label><input type="radio" name="q4"> a) Sim, fidelidade total: o objeto realizado reflete o conceito artístico e a relevância social descritos na apresentação original.</label>
+            <label><input type="radio" name="q4"> b) Sim, com adaptações: o objeto central foi mantido, mas houve adjustments operacionais ou de formato (devidamente justificados) que não descaracterizam a proposta.</label>
+            <label><input type="radio" name="q4"> c) Não, objeto descaracterizado: o que foi entregue difere substancialmente do que foi aprovado na aba "Apresentação" (ex: mudou-se o gênero, o formato ou o propósito central sem autorização).</label>
+        </div>
+        <div class="box-title">[“b” ou “c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>VERIFICAÇÃO DE METAS QUANTITATIVAS (OBJETIVOS MENSURÁVEIS)</h3>
+    <div class="question">
+        <p>🚩 5. Se o projeto estipula metas numéricas (ex: "Gravar 10 faixas", "Realizar 5 oficinas", "Imprimir 1.000 livros"), os documentos de comprovação (borderôs, recibos de entrega) confirmam esses números?</p>
+        <div class="options">
+            <label><input type="radio" name="q5"> a) Sim, integralmente: os números conferem com o planejado.</label>
+            <label><input type="radio" name="q5"> b) Sim, parcialmente: houve entrega, mas em quantidade inferior aos objetivos (SEM justificativa de remanejamento aprovada).</label>
+            <label><input type="radio" name="q5"> c) Sim, parcialmente: houve entrega, mas em quantidade inferior aos objetivos (COM justificativa de remanejamento aprovada).</label>
+            <label><input type="radio" name="q5"> d) Não se aplica: o projeto não tinha objetivos numéricos.</label>
+            <label><input type="radio" name="q5"> e) Não: os números apresentados são inconsistentes ou inferiores, comprometendo o objetivo.</label>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>🚩 6. Referente à questão 5: A justificativa apresentada pelo proponente para esse descumprimento é tecnicamente aceitável (ex: chuvas, força maior) ou demonstra falha de planejamento?</p>
+        <div class="options">
+            <label><input type="radio" name="q6"> a) Justificativa Aceitável</label>
+            <label><input type="radio" name="q6"> b) Justificativa Insuficiente/Incoerente.</label>
+            <label><input type="radio" name="q6"> c) Não houve justificativa.</label>
+            <label><input type="radio" name="q6"> d) Não se aplica</label>
+        </div>
+        <div class="box-title">[“b” ou “e”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>VERIFICAÇÃO DE OBJETIVOS QUALITATIVOS E NEXO CAUSAL</h3>
+    <div class="question">
+        <p>🚩 7. Considerando os objetivos qualitativos descritos (ex: "valorização da cultura local", "formação de público", "preservação patrimonial"). Existe consistência entre o texto da aba "Objetivos" e as evidências anexadas?</p>
+        <div class="options">
+            <label><input type="radio" name="q7"> a) Comprovado: as fotos/vídeos/clipping demonstram que a ação teve a qualidade e o impacto descritos nos objetivos (ex: fotos mostram público engajado, vídeo mostra qualidade técnica da obra).</label>
+            <label><input type="radio" name="q7"> b) Indício de fragilidades: as atividades ocorreram, mas a documentação (fotos ruins, relatos vagos) não permite atestar se o objetivo qualitativo de "impacto" ou "valorização" foi realmente atingido.</label>
+            <label><input type="radio" name="q7"> c) Sem Nexo: a execução documentada parece desconexa dos objetivos descritos no sistema (ex: objetivo era "formação profunda" e a documentação mostra apenas uma palestra rápida).</label>
+        </div>
+        <div class="box-title">[“b” ou “c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <div class="question">
+        <div class="box-title">CITE O NOME DOS ARQUIVOS OU DOCUMENTOS ANEXOS NO RELATÓRIO FINAL E/OU PASSAGENS DO RELATÓRIO QUE, NA SUA VISÃO, SUSTENTAM AS SUAS RESPOSTAS ANTERIORES.</div>
+        <textarea></textarea>
+    </div>
+
+    <h2>SEÇÃO 3 - DEMOCRATIZAÇÃO DE ACESSO, CONTRAPARTIDA E ODS</h2>
+    <div class="instruction">Instrução: Acesse a aba "Democratização de acesso/Contrapartida social" para ler o plano indicado (ex: oficinas em escolas, doação de livros, alinhamento aos ODS). Em seguida, confronte com os documentos anexados na aba "Acompanhamento do projeto" (exemplos: Declarações de terceiros, Listas de presença).</div>
+
+    <h3>EXECUÇÃO DA ATIVIDADE DE CONTRAPARTIDA</h3>
+    <div class="question">
+        <p>🚩 8. Considerando as atividades propostas, os relatórios e fotos comprovam que elas ocorreram nos parâmetros descritos?</p>
+        <div class="options">
+            <label><input type="radio" name="q8"> a) Sim, conforme planejado: ocorreu no local, quantidade e para o público previsto (ex: as fotos mostram alunos em sala de aula da rede pública).</label>
+            <label><input type="radio" name="q8"> b) Sim, com adaptações: a atividade ocorreu, mas houve alteração de local ou público (ex: foi em uma ONG e não na escola) devidamente justificada.</label>
+            <label><input type="radio" name="q8"> c) Não: a contrapartida não foi realizada ou foi descaracterizada (ex: prometeu oficina e fez apenas uma palestra; prometeu escola pública e fez em local privado pago).</label>
+        </div>
+        <div class="box-title">[“b” ou “c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>VALIDAÇÃO DOCUMENTAL DA CONTRAPARTIDA (FORMALIDADE OBRIGATÓRIA)</h3>
+    <div class="question">
+        <p>🚩 9. Analise a Declaração emitida pela instituição que recebeu a contrapartida (Escola, Biblioteca, ONG). O documento cumpre rigorosamente as exigências formais?</p>
+        <div class="options">
+            <label><input type="radio" name="q9"> a) Documento Válido: a declaração está em papel timbrado da instituição, assinada e contém o carimbo com nome/cargo do responsável.</label>
+            <label><input type="radio" name="q9"> b) Documento Informal (Ressalva): há uma declaração, mas faltam elementos formais (sem timbre ou sem carimbo), embora outras provas (fotos) confirmem a ação.</label>
+            <label><input type="radio" name="q9"> c) Documento Inválido/Ausente: não há declaração da instituição beneficiada ou o documento é apócrifo (sem assinatura/identificação).</label>
+        </div>
+        <div class="box-title">[“b” ou “c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>PLANO DE DISTRIBUIÇÃO GRATUITA</h3>
+    <div class="question">
+        <p>🚩 10. Se havia previsão de distribuição gratuita de produtos (ex: "doação de exemplares para bibliotecas"), há recibos de entrega assinados pelos beneficiários comprovando o recebimento?</p>
+        <div class="options">
+            <label><input type="radio" name="q10"> a) Sim, comprovado: há recibos/listas com a quantidade entregue.</label>
+            <label><input type="radio" name="q10"> b) Não se aplica: a contrapartida foi apenas de serviço (oficina/show), sem entrega de bens físicos.</label>
+            <label><input type="radio" name="q10"> c) Não comprovado: não há evidência de quem recebeu os produtos gratuitos.</label>
+        </div>
+        <div class="box-title">[“c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>ALINHAMENTO AOS ODS (OBJETIVOS DE DESENVOLVIMENTO SUSTENTÁVEL)</h3>
+    <div class="question">
+        <p>🚩 11. O proponente preencheu e enviou o Anexo VII - Relatório de Alinhamento aos ODS? Além disso, a atividade realizada teve conteúdo compatível com o ODS declarado?</p>
+        <div class="options">
+            <label><input type="radio" name="q11"> a) Sim, Anexo VII presente e coerente: o relatório está preenchido e as evidências (fotos/vídeos/material didático) mostram que o tema foi abordado (ex: houve debate sobre cidadania/meio ambiente durante a oficina).</label>
+            <label><input type="radio" name="q11"> b) Apenas Formal: o Anexo VII foi entregue, mas a atividade foi genérica e não abordou os temas dos ODS propostos.</label>
+            <label><input type="radio" name="q11"> c) Não: o Anexo VII não foi entregue (Irregularidade Formal).</label>
+        </div>
+        <div class="box-title">[“b” ou “c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>ACESSIBILIDADE E INCLUSÃO DE GRUPOS VULNERÁVEIS</h3>
+    <div class="question">
+        <p>🚩 12. O projeto prometeu beneficiar público com menos acesso (ex: estudantes de rede pública, PCDs). As Listas de Presença e os Registros Fotográficos confirmam a presença desse perfil de público?</p>
+        <div class="options">
+            <label><input type="radio" name="q12"> a) Público Confirmado: as evidências mostram o atendimento ao grupo vulnerável/escolar prometido.</label>
+            <label><input type="radio" name="q12"> b) Público Genérico: a atividade foi aberta, mas não há evidência de focalização no público vulnerável prometido (ex: prometeu alunos de periferia, mas as fotos mostram público geral no centro da cidade).</label>
+            <label><input type="radio" name="q12"> c) Não comprovado: não há listas de presença ou fotos do público.</label>
+            <label><input type="radio" name="q12"> d) Não se aplica: não havia previsão no projeto</label>
+        </div>
+        <div class="box-title">[“b” ou “c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <div class="question">
+        <p>EXECUÇÃO DE AÇÕES FORMATIVAS: SE O PROJETO PREVIA ATIVIDADES PEDAGÓGICAS (OFICINAS, WORKSHOPS, PALESTRAS), HOUVE COMPROVAÇÃO DA CARGA HORÁRIA E DO CONTEÚDO MINISTRADO?</p>
+        <div class="options">
+            <label><input type="radio" name="q_formativas"> a) Sim.</label>
+            <label><input type="radio" name="q_formativas"> b) Não se aplica (projeto sem viés formativo).</label>
+            <label><input type="radio" name="q_formativas"> c) Não comprovado.</label>
+        </div>
+        <div class="box-title">[“c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <div class="question">
+        <div class="box-title">CITE O NOME DOS ARQUIVOS OU DOCUMENTOS ANEXOS NO RELATÓRIO FINAL E/OU PASSAGENS DO RELATÓRIO QUE, NA SUA VISÃO, SUSTENTAM AS SUAS RESPOSTAS ANTERIORES.</div>
+        <textarea></textarea>
+    </div>
+
+    <h2>SEÇÃO 4 - CRONOGRAMA, TERRITÓRIO E FICHA TÉCNICA</h2>
+    <div class="instruction">Instrução: Acesse as abas "Etapas de Trabalho", "Plano de Realização" e "Ficha Técnica". O objetivo é confrontar o planejamento físico com a realidade executada.</div>
+
+    <h3>VERIFICAÇÃO DE PRAZOS E TERRITÓRIO (PLANO DE REALIZAÇÃO)</h3>
+    <div class="question">
+        <p>🚩 13. Analise as datas das evidências apresentadas (datas nos cartazes, datas das postagens em redes sociais).</p>
+        <div class="options">
+            <label><input type="radio" name="q13"> a) Execução Tempestiva: todas as atividades ocorreram dentro do período de vigência oficial do projeto.</label>
+            <label><input type="radio" name="q13"> b) Execução Extemporânea: identifiquei atividades realizadas antes do início autorizado ou após a data final de vigência.</label>
+            <label><input type="radio" name="q13"> c) Indeterminado: as evidências não possuem data (ex: fotos sem data, clippings sem cabeçalho).</label>
+        </div>
+        <div class="box-title">[“b” ou “c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>ABRANGÊNCIA GEOGRÁFICA E LOCAL DE EXECUÇÃO</h3>
+    <div class="question">
+        <p>🚩 14. Verifique os locais onde as ações ocorreram (cidade indicada nos flyers, fotos geolocalizadas, declarações de locais). O projeto respeitou a opção de abrangência aprovada (ex: Cidades até 20 mil hab. / Cidades acima de 70 mil hab.)?</p>
+        <div class="options">
+            <label><input type="radio" name="q14"> a) Sim: o projeto foi realizado estritamente nos municípios aprovados.</label>
+            <label><input type="radio" name="q14"> b) Alteração justificada: houve mudança de município, mas dentro da mesma faixa populacional ou com autorização prévia da CPROFICE.</label>
+            <label><input type="radio" name="q14"> c) Desvio de local: o projeto foi executado em município de faixa diferente da aprovada (ex: aprovado para o interior e realizado na capital), ferindo o critério de pontuação regional.</label>
+        </div>
+        <div class="box-title">[“b” ou “c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>FIDELIDADE ÀS ETAPAS DE TRABALHO</h3>
+    <div class="question">
+        <p>🚩 15. Compare o cronograma físico descrito na aba "Etapas de Trabalho" (Pré-produção -> Produção -> Pós-produção) com o Relatório Final.</p>
+        <div class="options">
+            <label><input type="radio" name="q15"> a) Fluxo Cumprido: há evidências de todas as etapas (ex: fotos de ensaios para pré-produção; fotos da estreia para produção).</label>
+            <label><input type="radio" name="q15"> b) Supressão de Etapa: o produto final foi entregue, mas não há registro das etapas intermediárias (ex: não há registro de pesquisa ou ensaio, apenas do show final).</label>
+            <label><input type="radio" name="q15"> c) Alteração Metodológica: a ordem ou a natureza das etapas foi alterada drasticamente sem aviso.</label>
+        </div>
+        <div class="box-title">[“b” ou “c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>EQUIPE TÉCNICA E RECURSOS HUMANOS (FICHA TÉCNICA) - ESTABILIDADE DA EQUIPE PRINCIPAL</h3>
+    <div class="question">
+        <p>🚩 16. Compare a Ficha Técnica original com os nomes que constam nos créditos dos produtos, nos contratos ou nos relatórios. Houve troca de profissionais listados como "Equipe Principal" (Direção, Produção Executiva, Protagonistas)?</p>
+        <div class="options">
+            <label><input type="radio" name="q16"> a) Equipe Mantida: os profissionais principais são os mesmos do projeto aprovado.</label>
+            <label><input type="radio" name="q16"> b) Substituição Regular: houve troca na equipe principal, mas consta em anexo a aprovação da CPROFICE ou justificativa de força maior aceita.</label>
+            <label><input type="radio" name="q16"> c) Substituição Irregular: houve troca de membro da equipe principal sem anuência da Comissão.</label>
+            <label><input type="radio" name="q16"> d) Não se aplica: a ficha técnica só continha o proponente.</label>
+        </div>
+        <div class="box-title">[“b” ou “c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <div class="question">
+        <div class="box-title">CITE O NOME DOS ARQUIVOS OU DOCUMENTOS ANEXOS NO RELATÓRIO FINAL E/OU PASSAGENS DO RELATÓRIO QUE, NA SUA VISÃO, SUSTENTAM AS SUAS RESPOSTAS ANTERIORES.</div>
+        <textarea></textarea>
+    </div>
+
+    <h2>SEÇÃO 5 - COMUNICAÇÃO, DISTRIBUIÇÃO E PÚBLICO ALVO</h2>
+    <div class="instruction">Instrução ao Avaliador: acesse as abas "Plano Básico de Divulgação", "Plano Básico de Distribuição" e "Público Alvo". Confronte o planejado com as evidências (Clipagem, Recibos de Entrega, Listas de Presença) anexadas na aba "Acompanhamento do Projeto".</div>
+
+    <h3>PLANO DE DIVULGAÇÃO E MARCAS (Visibilidade)</h3>
+    <div class="question">
+        <p>🚩 17. Analise as peças gráficas (cartazes, banners, posts) anexadas. As logomarcas obrigatórias (PROFICE, Governo do Paraná, SEEC e ODS) estão aplicadas de forma visível e correta?</p>
+        <div class="options">
+            <label><input type="radio" name="q17"> a) Aplicação Correta: todas as marcas constam conforme o manual.</label>
+            <label><input type="radio" name="q17"> b) Aplicação Parcial/Incorreta: faltou alguma marca ou a aplicação está distorcida/ ilegível.</label>
+            <label><input type="radio" name="q17"> c) Sem Marcas: o material de divulgação não traz os créditos obrigatórios (Irregularidade).</label>
+        </div>
+        <div class="box-title">[“b” ou “c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>MENÇÃO OBRIGATÓRIA (AUDIOVISUAL/RÁDIO/PALCO)</h3>
+    <div class="question">
+        <p>🚩 18. Se o projeto envolveu produtos de áudio, vídeo ou apresentações de palco, houve a menção da frase obrigatória: “Projeto realizado com o apoio do Programa Estadual de Fomento e Incentivo à Cultura...” ?</p>
+        <div class="options">
+            <label><input type="radio" name="q18"> a) Sim, verificado no registro audiovisual.</label>
+            <label><input type="radio" name="q18"> b) Não se aplica (projeto apenas gráfico/impresso).</label>
+            <label><input type="radio" name="q18"> c) Não: o produto final não contém o crédito exigido.</label>
+        </div>
+        <div class="box-title">[“b” ou “c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>EXECUÇÃO DO PLANO DE MÍDIA</h3>
+    <div class="question">
+        <p>🚩 19. Quais estratégias descritas no Plano de Divulgação foram efetivamente comprovadas pela clipagem? Você pode assinalar mais de uma alternativa.</p>
+        <div class="options">
+            <label><input type="checkbox"> a) Mídia Digital: posts, anúncios, e-mail marketing.</label>
+            <label><input type="checkbox"> b) Mídia Tradicional: matérias em jornal, TV ou rádio.</label>
+            <label><input type="checkbox"> c) Mídia Local/Comunitária: carro de som, faixas, cartazes em comércios locais.</label>
+            <label><input type="checkbox"> d) Plano não executado: a divulgação foi inexistente ou muito inferior ao planejado.</label>
+        </div>
+    </div>
+
+    <h3>VERIFICAÇÃO DO PLANO DE DIVULGAÇÃO E CLIPAGEM (CLIPPING)</h3>
+    <div class="question">
+        <p>🚩 20. Verifique o relatório de clipagem (clipping) anexado aos materiais comprobatórios do Relatório Final. O material apresentado comprova o esforço de mídia e a presença do projeto nos canais de comunicação?</p>
+        <div class="options">
+            <label><input type="radio" name="q20"> a) Sim, plenamente comprovado: a clipagem apresenta um volume consistente de matérias, reportagens, menções em rádio/TV ou links de portais de notícias, evidenciando que a assessoria de imprensa e a divulgação ocorreram conforme ou além do planejado.</label>
+            <label><input type="radio" name="q20"> b) Comprovação parcial / Restrita: há registros de divulgação, porém em volume inferior ao planejamento original, ou a "clipagem" apresentada se restringe apenas a postagens nas próprias redes sociais do proponente, sem inserções em mídia externa/espontânea.</label>
+            <label><input type="radio" name="q20"> c) Não comprovado / Ausente: não foi apresentado relatório de clipagem ou os arquivos inseridos não comprovam a divulgação pública do projeto.</label>
+            <label><input type="radio" name="q20"> d) Não se aplica: o escopo do projeto não previa planejamento de mídia ou assessoria de imprensa.</label>
+        </div>
+        <div class="box-title">[“b” ou “c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>PLANO DE DISTRIBUIÇÃO (BENS E PRODUTOS) - ENTREGA OBRIGATÓRIA À SECC</h3>
+    <div class="question">
+        <p>🚩 21. Verifique o tipo de produto e a comprovação de entrega à Secretaria:</p>
+        <div class="options">
+            <label>Livros, CDs, DVDs: houve entrega de 10% da tiragem total? <input type="radio" name="q21a"> Sim <input type="radio" name="q21a"> Não</label>
+            <label>Outros (Revistas, Jornais, Catálogos): houve entrega de 03 exemplares para memória? <input type="radio" name="q21b"> Sim <input type="radio" name="q21b"> Não</label>
+            <label>Produto Digital/Intangível: <input type="radio" name="q21c"> Não se aplica.</label>
+        </div>
+    </div>
+
+    <h3>COMPROVAÇÃO DE DISTRIBUIÇÃO GRATUITA</h3>
+    <div class="question">
+        <p>🚩 22. Para a cota de produtos previstos para distribuição gratuita (escolas, bibliotecas, comunidade), há recibos assinados pelos beneficiários identificados?</p>
+        <div class="options">
+            <label><input type="radio" name="q22"> a) Comprovado: há recibos/listas de entrega com identificação de quem recebeu.</label>
+            <label><input type="radio" name="q22"> b) Não Comprovado: o proponente diz que distribuiu, mas não apresentou recibos ou fotos da entrega.</label>
+            <label><input type="radio" name="q22"> c) Não se aplica: não havia previsão.</label>
+        </div>
+        <div class="box-title">[“b”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>PREÇOS PRATICADOS (DEMOCRATIZAÇÃO)</h3>
+    <div class="question">
+        <p>🚩 23. Caso tenha ocorrido venda de ingressos ou produtos, os valores praticados conferem com os "preços populares" informados na aba Plano de Distribuição?</p>
+        <div class="options">
+            <label><input type="radio" name="q23"> a) Sim: preços compatíveis ou inferiores ao planejado.</label>
+            <label><input type="radio" name="q23"> b) Não: os preços praticados foram superiores ao planejado (prejudicando a democratização).</label>
+            <label><input type="radio" name="q23"> c) Não se aplica: distribuição/realização 100% gratuita.</label>
+        </div>
+        <div class="box-title">[“b”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>PÚBLICO ALVO E TERRITÓRIO (ALCANCE)</h3>
+    <div class="question">
+        <p>🚩 24. A. Avaliação do Quantitativo: qual foi o resultado do alcance de público em relação ao planejamento original?</p>
+        <div class="options">
+            <label><input type="radio" name="q24"> a) Meta Atingida / Superada: o público real demonstrado pelas evidências foi igual ou superior ao estimado.</label>
+            <label><input type="radio" name="q24"> b) Meta Parcialmente Atingida: público inferior à meta, mas com justificativa técnica ou circunstancial aceitável (ex: chuvas intensas, restrições sanitárias).</label>
+            <label><input type="radio" name="q24"> c) Baixa Frequência Injustificada: público muito abaixo do previsto, demonstrando falha na divulgação e mobilização (o item 15.15 do Edital responsabiliza expressamente o proponente por assegurar o público participante).</label>
+            <label><input type="radio" name="q24"> d) Não foi possível a verificação: caso o projeto não tenha apresentado comprovantes além de fotos/vídeos</label>
+        </div>
+        <div class="box-title">[“b”, “c”, “d”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <div class="question">
+        <p>🚩 25. Validação da Ferramenta de Mensuração: considerando a natureza do projeto, qual foi o principal mecanismo documental validado por você para atestar os números acima? (Pode marcar mais de uma opção)</p>
+        <div class="options">
+            <label><input type="checkbox"> a) Espaços Fechados (Públicos ou Privados): borderôs de bilheteria, listas de presença assinadas, capacidade oficial de assentos do local lotado ou declaração emitida pelo ente/espaço recebedor.</label>
+            <label><input type="checkbox"> b) Espaços Abertos: registros fotográficos e videográficos (análise visual de densidade de público/aglomeração por metro quadrado: +/- 6 pessoas por metro quadrado).</label>
+            <label><input type="checkbox"> c) Tiragem e Produtos Físicos (Livros, CDs, Catálogos): recibos de distribuição gratuita e listas de entrega (considerando a estimativa média de leitores/ouvintes por exemplar: +/- 10 pessoas por exemplar).</label>
+            <label><input type="checkbox"> d) Ambiente Virtual / Digital (Filmes, Sites, Lives): relatórios de visualizações, downloads, prints de alcance de plataformas (Youtube, Instagram, Analytics).</label>
+            <label><input type="checkbox"> e) Inconsistente: o proponente informou um número no relatório, mas os mecanismos apresentados (fotos, listas, relatórios) são insuficientes, inexistentes ou não condizem com a natureza do projeto para comprovar o público alegado.</label>
+        </div>
+        <div class="box-title">[todas] Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <div class="question">
+        <p>🚩 26. Justificativa de Público (Obrigatório em caso de Meta Parcial ou Baixa Frequência): (Descreva brevemente como você chegou a essa conclusão ou avalie a justificativa dada pelo proponente).</p>
+        <div class="box-title">Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>PERFIL DO PÚBLICO E GRUPOS VULNERÁVEIS</h3>
+    <div class="question">
+        <p>🚩 27. Se o projeto indicou foco em faixa etária específica (ex: crianças) ou grupos vulneráveis (ex: PCDs, idosos, comunidades rurais), as fotos e vídeos comprovam a presença majoritária desse perfil?</p>
+        <div class="options">
+            <label><input type="radio" name="q27"> a) Sim, perfil confirmado.</label>
+            <label><input type="radio" name="q27"> b) Público Divergente: o projeto mirava um público (ex: escolar), mas atingiu outro (ex: adulto geral).</label>
+            <label><input type="radio" name="q27"> c) Indeterminado: não há imagens suficientes para avaliar o perfil.</label>
+            <label><input type="radio" name="q27"> d) Não se aplica: projeto não previa foco específico.</label>
+        </div>
+        <div class="box-title">[“b” ou “c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>TERRITÓRIOS DE ABRANGÊNCIA</h3>
+    <div class="question">
+        <p>🚩 28. Onde as ações aconteceram efetivamente? (Marque conforme evidências):</p>
+        <div class="options">
+            <label><input type="checkbox"> Zona Urbana Central.</label>
+            <label><input type="checkbox"> Zona Periférica / Vulnerabilidade Social.</label>
+            <label><input type="checkbox"> Zona Rural / Comunidades Tradicionais.</label>
+        </div>
+        <p>Atenção: O local de realização diverge daquele que pontuou o projeto na fase de seleção? <label><input type="radio" name="q28_diverge"> Sim</label> <label><input type="radio" name="q28_diverge"> Não</label></p>
+        <div class="box-title">Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>USO DE QR CODE PARA AVALIAÇÃO DE PÚBLICO</h3>
+    <div class="question">
+        <p>🚩 29. O proponente utilizou QR Code ou ferramentas digitais similares para aferição da satisfação ou perfil do público, conforme sugerido nas práticas atuais de gestão cultural?</p>
+        <div class="options">
+            <label><input type="radio" name="q29"> a) Não se aplica: o edital não previa a obrigatoriedade desta ferramenta.</label>
+            <label><input type="radio" name="q29"> b) Sim, utilizado: o proponente utilizou a ferramenta voluntariamente e apresentou os resultados.</label>
+            <label><input type="radio" name="q29"> c) Não utilizado.</label>
+        </div>
+        <div class="box-title">[“b” ou “c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>TESTE DE ACESSO (EDITAL 15.11)</h3>
+    <div class="question">
+        <p>🚩 30. Caso o proponente tenha disponibilizado links nos relatórios, o conteúdo ainda está online e acessível no momento desta análise?</p>
+        <div class="options">
+            <label><input type="radio" name="q30"> a) Sim, links ativos.</label>
+            <label><input type="radio" name="q30"> b) Não, links quebrados/expirados (Solicitar Diligência para reenvio).</label>
+        </div>
+        <div class="box-title">Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <div class="question">
+        <div class="box-title">CITE O NOME DOS ARQUIVOS OU DOCUMENTOS ANEXOS NO RELATÓRIO FINAL E/OU PASSAGENS DO RELATÓRIO QUE, NA SUA VISÃO, SUSTENTAM AS SUAS RESPOSTAS ANTERIORES.</div>
+        <textarea></textarea>
+    </div>
+
+    <h2>SEÇÃO 6 - MATERIALIDADE DO ORÇAMENTO</h2>
+    <div class="instruction">Instrução ao Avaliador: acesse a aba "Orçamento Detalhado" e relembre os itens principais que foram financiados com o recurso do PROFICE. O objetivo desta seção não é conferir valores ou a validade fiscal das notas, mas sim verificar a correspondência física: as coisas que foram cotadas e pagas de fato aconteceram e aparecem nos registros do projeto?</div>
+
+    <h3>ESPECIFICAÇÕES TÉCNICAS DO PRODUTO FINAL</h3>
+    <div class="question">
+        <p>🚩 31. Observe o produto final gerado (Livro, CD, Catálogo, Plataforma). Ele condiz com o padrão de qualidade técnica descrito no orçamento? (Exemplo: Se o orçamento previa impressão de livro com capa dura e folhas em papel couchê, o produto entregue não pode ser uma versão inferior em capa brochura e papel sulfite).</p>
+        <div class="options">
+            <label><input type="radio" name="q31"> a) Sim, condizente: o produto possui as características físicas/técnicas orçadas.</label>
+            <label><input type="radio" name="q31"> b) Qualidade Inferior (Ressalva/Diligência): o produto entregue possui qualidade, formato ou materialidade visivelmente inferior ao que foi cotado no orçamento, sem justificativa prévia.</label>
+            <label><input type="radio" name="q31"> c) Não se aplica: o projeto não gerou produto físico/digital palpável.</label>
+        </div>
+        <div class="box-title">[“b”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>MATERIALIDADE DE ESTRUTURAS, SERVIÇOS E FIGURINOS</h3>
+    <div class="question">
+        <p>🚩 32. Ao analisar os vídeos e as fotos dos eventos (espetáculos, oficinas, exposições), é possível identificar a presença dos itens de maior relevância que constam no orçamento? (Exemplo: Se o projeto contou criação e confecção de figurinos específicos, ou locação de cenografia e painéis de LED, esses elementos aparecem nas fotos?)</p>
+        <div class="options">
+            <label><input type="radio" name="q32"> a) Comprovado visualmente: os grandes itens do orçamento estão presentes nos registros visuais.</label>
+            <label><input type="radio" name="q32"> b) Comprovado com adaptações: alguns itens mudaram ou foram substituídos, mas mantiveram a coerência estética/estrutural.</label>
+            <label><input type="radio" name="q32"> c) Ausência Injustificada: há itens cotados de alto valor que não aparecem de forma alguma nos registros (ex: orçou banda ao vivo, mas o vídeo mostra uso de trilha mecânica; orçou cenografia complexa e o palco está vazio).</label>
+        </div>
+        <div class="box-title">[“b” ou “c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>COMPATIBILIDADE DAS AÇÕES DE DIVULGAÇÃO EXECUTADAS</h3>
+    <div class="question">
+        <p>🚩 33. Cruze a rubrica de "Divulgação" do orçamento com a clipagem anexada. As estratégias pagas foram executadas? (Exemplo: Se o orçamento incluiu contratação de "carro de som", "outdoors" ou "tráfego pago em redes sociais", há fotos do carro rodando, fotos do outdoor na rua ou relatórios/prints de impulsionamento na internet?)</p>
+        <div class="options">
+            <label><input type="radio" name="q33"> a) Mídia Física e Digital Comprovadas: os itens de mídia orçados possuem prova visual de execução.</label>
+            <label><input type="radio" name="q33"> b) Comprovação Genérica: o proponente afirma ter feito a divulgação, mas faltam provas materiais específicas dos itens orçados (ex: não há foto do carro de som ou da faixa na rua).</label>
+            <label><input type="radio" name="q33"> c) Mídia não executada: Itens orçados não foram realizados.</label>
+        </div>
+        <div class="box-title">[“b” ou “c”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <h3>SUPRESSÃO DE RUBRICAS (REMANEJAMENTO OCULTO)</h3>
+    <div class="question">
+        <p>🚩 34. Você identificou a supressão total de algum serviço ou etapa que estava no orçamento, caracterizando que o proponente deixou de fazer algo relevante sem solicitar autorização?</p>
+        <div class="options">
+            <label><input type="radio" name="q34"> a) Não: a execução física reflete a estrutura orçamentária aprovada.</label>
+            <label><input type="radio" name="q34"> b) Sim, alerta de desvio: faltou a entrega de um serviço/item claro do orçamento sem que tenha havido pedido formal de remanejamento na aba "Diligências".</label>
+        </div>
+        <div class="box-title">[“b”] - Descreva no campo abaixo as ocorrências encontradas durante a avaliação</div>
+        <textarea></textarea>
+    </div>
+
+    <div class="question">
+        <div class="box-title">OBSERVAÇÃO DO AVALIADOR SOBRE A MATERIALIDADE ORÇAMENTÁRIA: (DESCREVA AQUI SE NOTOU INCOMPATIBILIDADES VISUAIS GRAVES. EX: "PROJETO COTOU LOCAÇÃO DE ILUMINAÇÃO CÊNICA DE GRANDE PORTE, MAS O VÍDEO EVIDENCIA UMA APRESENTAÇÃO REALIZADA APENAS COM A LUZ AMBIENTE DO ESPAÇO, INDICANDO INEXECUÇÃO DA RUBRICA").</div>
+        <textarea></textarea>
+    </div>
+
+    <h2>SEÇÃO 7 - PARECER DO AVALIADOR</h2>
+    <div class="instruction">Instrução ao Avaliador: Com base na conferência de todas as etapas anteriores (cruzamento das abas do sistema SIC.Cultura com os documentos do Relatório Final), emita seu parecer técnico e assinale a conclusão da análise. Lembre-se: em caso de falta de documentos ou falhas formais, a reprovação só deve ser assinalada se a opção de "Solicitar Diligência" já tiver sido esgotada ou se a falha for caracterizada como insanável (ex: inexecução total do objeto).</div>
+
+    <h3>CONCLUSÃO DA ANÁLISE DE EXECUÇÃO DO OBJETO</h3>
+    <div class="question">
+        <div class="options">
+            <label><input type="radio" name="q_conclusao"> <b><b style="color: #3498db;">CUMPRIMENTO INTEGRAL DO OBJETO - APROVAÇÃO SEM RESSALVAS.</b> O projeto cumpriu integralmente o seu objeto, alcançou as metas propostas (quantitativas e qualitativas) e atendeu rigorosamente a todas as exigências legais, formais e de comunicação previstas no Edital 002/2019 e no Manual de Prestação de Contas.</label>
+            <label><input type="radio" name="q_conclusao"> <b><b style="color: #e67e22;">CUMPRIMENTO PARCIAL JUSTIFICADO - APROVAÇÃO COM RESSALVAS.</b> O projeto executou o seu objeto principal e cumpriu sua finalidade pública, mas apresentou ressalvas que não descaracterizam a obra. (Exemplos: falhas formais na documentação sem indício de má-fé, alcance de público inferior à meta mas com justificativa aceitável, aplicação incorreta de logomarcas, ou alterações metodológicas não substanciais).</label>
+            <label><input type="radio" name="q_conclusao"> <b><b style="color: #e74c3c;">CASO NÃO ESTEJA APROVADO E NECESSITE DE DOCUMENTAÇÃO E/... ELABORE O TEXTO DA DILIGÊNCIA.</b></label>
+        </div>
+    </div>
+
+    <h3>INFORMAÇÃO TÉCNICA DO AVALIADOR</h3>
+    <div class="question">
+        <div class="box-title">Parecer Técnico (Justificativa do Resultado)<br>Forneça informações sobre a análise e a fundamentação do resultado escolhido acima. Se o projeto foi "Aprovado com ressalvas", descreva detalhadamente quais foram essas ressalvas. Caso não tenha sido "Aprovado", indique o texto da diligência.</div>
+        <textarea></textarea>
+    </div>
+
+    <div class="action-buttons">
+        <button class="btn btn-save" onclick="salvarRascunho()">💾 Salvar Rascunho</button>
+        <button class="btn btn-clear" onclick="limparRascunho()">🗑️ Limpar Rascunho</button>
+        <button class="btn btn-print" onclick="window.print()">🖨️ Imprimir / PDF</button>
+    </div>
+</div>
+
+<script>
+    // Função para redimensionamento automático de uma textarea específica
+    function ajustarTamanhoTextarea(textarea) {
+        textarea.style.height = 'auto'; 
+        textarea.style.height = (textarea.scrollHeight) + 'px';
+    }
+
+    // Função gatilho para os escutadores de evento
+    function autoResize(event) {
+        ajustarTamanhoTextarea(event.target);
+    }
+
+    // Função para salvar os dados no navegador
+    function salvarRascunho() {
+        const inputs = document.querySelectorAll('input, textarea');
+        const rascunho = {};
+        inputs.forEach((input, index) => {
+            if (input.type === 'checkbox' || input.type === 'radio') {
+                rascunho[index] = input.checked;
+            } else {
+                rascunho[index] = input.value;
+            }
+        });
+        localStorage.setItem('rascunhoProfice', JSON.stringify(rascunho));
+        alert('Rascunho salvo com sucesso! Você pode fechar o arquivo. Quando abrir novamente neste mesmo navegador, seus dados estarão preenchidos.');
+    }
+
+    // Função para puxar os dados ao abrir a página
+    function carregarRascunho() {
+        const dadosSalvos = localStorage.getItem('rascunhoProfice');
+        if (dadosSalvos) {
+            const rascunho = JSON.parse(dadosSalvos);
+            const inputs = document.querySelectorAll('input, textarea');
+            inputs.forEach((input, index) => {
+                if (rascunho[index] !== undefined) {
+                    if (input.type === 'checkbox' || input.type === 'radio') {
+                        input.checked = rascunho[index];
+                    } else {
+                        input.value = rascunho[index];
+                    }
+                }
+            });
+        }
+    }
+
+    // Função para limpar os dados salvos
+    function limparRascunho() {
+        if(confirm('Tem certeza que deseja apagar o rascunho salvo? Todos os campos ficarão em branco. Isso não pode ser desfeito.')) {
+            localStorage.removeItem('rascunhoProfice');
+            window.location.reload(); // Recarrega a página limpa
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        carregarRascunho(); // Tenta carregar o rascunho assim que a página abre
+
+        const textareas = document.querySelectorAll('textarea');
+        textareas.forEach(textarea => {
+            // "input" garante que ele mude de tamanho EM TEMPO REAL enquanto o usuário digita ou apaga
+            textarea.addEventListener('input', autoResize, false);
+            
+            // Força o ajuste inicial se a caixa já abrir com algum texto vindo do rascunho
+            ajustarTamanhoTextarea(textarea);
+        });
+
+        // Um pequeno reforço após o carregamento completo para garantir o tamanho correto dos rascunhos longos
+        setTimeout(() => {
+            document.querySelectorAll('textarea').forEach(textarea => {
+                ajustarTamanhoTextarea(textarea);
+            });
+        }, 200);
+    });
+</script>
+
+</body>
+</html>
